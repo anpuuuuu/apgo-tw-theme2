@@ -394,6 +394,28 @@
             "banner_anchor_id": ""
           }
         },
+        "product_grid_QPdkWT": {
+          "type": "product_grid",
+          "name": "超殺銅板價$69、$99",
+          "settings": {
+            "custom_anchor_id": "",
+            "section_title": "超殺銅板價$69、$99",
+            "nav_label_override": "",
+            "section_icon": "fa-box",
+            "banner_img": "shopify://shop_images/12____1080x1080_5238e344-1efa-4aa5-9ff0-1e598169cfce.jpg",
+            "show_banner": true,
+            "banner_spacing_top": true,
+            "banner_spacing_bottom": true,
+            "product_list": [
+              "雙12超殺銅板價✨-69-99-限量搶購"
+            ],
+            "variant_ids": "",
+            "card_tag": "見證永恆承諾的頂級高階成膜防護",
+            "card_layout": "horizontal",
+            "vertical_rows": "1",
+            "vertical_cards_per_view": "2.5"
+          }
+        },
         "product_grid_n6jT6p": {
           "type": "product_grid",
           "name": "葉式鍍膜終極旗艦禮組",
@@ -1250,6 +1272,7 @@
         "flash_sale_item_Hn6Y3f",
         "flash_sale_item_DLfea8",
         "simple_banner_slot_DnW4gg",
+        "product_grid_QPdkWT",
         "product_grid_n6jT6p",
         "product_grid_KJwfcG",
         "product_grid_T4apH3",
