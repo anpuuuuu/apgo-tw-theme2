@@ -378,22 +378,6 @@
             "success_button_text": "前往結帳，以保有優惠"
           }
         },
-        "simple_banner_slot_DnW4gg": {
-          "type": "simple_banner_slot",
-          "name": "超殺銅板價",
-          "settings": {
-            "custom_anchor_id": "",
-            "section_title": "超殺銅板價",
-            "nav_label_override": "",
-            "section_icon": "fa-image",
-            "show_banner": true,
-            "banner_img": "shopify://shop_images/12____1280x600_31ac6483-2711-442d-b0eb-41d7c30260f5.jpg",
-            "banner_spacing_top": true,
-            "banner_spacing_bottom": true,
-            "banner_link": "shopify://collections/清潔藥劑全系列",
-            "banner_anchor_id": ""
-          }
-        },
         "product_grid_QPdkWT": {
           "type": "product_grid",
           "name": "超殺銅板價$69、$99",
@@ -1271,7 +1255,6 @@
         "flash_sale_item_MXr8TC",
         "flash_sale_item_Hn6Y3f",
         "flash_sale_item_DLfea8",
-        "simple_banner_slot_DnW4gg",
         "product_grid_QPdkWT",
         "product_grid_n6jT6p",
         "product_grid_KJwfcG",
