@@ -519,6 +519,13 @@
           "settings": {
             "product": "apgo_coating_cloth"
           }
+        },
+        "product_BdDF6q": {
+          "type": "product",
+          "name": "原子鍍膜",
+          "settings": {
+            "product": "atomic-coating"
+          }
         }
       },
       "block_order": [
@@ -531,7 +538,8 @@
         "product_pyUGAA",
         "product_jzaqEn",
         "product_iEzaFp",
-        "product_LAkYiA"
+        "product_LAkYiA",
+        "product_BdDF6q"
       ],
       "name": "APGO · 熱銷商品 v2",
       "settings": {
@@ -671,14 +679,6 @@
             "subtitle": "比打蠟更輕鬆、更持久"
           }
         },
-        "shelf_03": {
-          "type": "shelf",
-          "settings": {
-            "collection": "bestselling-discount-gift-set",
-            "title": "暢銷優惠禮組",
-            "subtitle": "一次備齊人氣組合"
-          }
-        },
         "shelf_04": {
           "type": "shelf",
           "settings": {
@@ -710,16 +710,24 @@
             "title": "科技執法測速器",
             "subtitle": "行車安全與測速提醒"
           }
+        },
+        "shelf_03": {
+          "type": "shelf",
+          "settings": {
+            "collection": "bestselling-discount-gift-set",
+            "title": "暢銷優惠禮組",
+            "subtitle": "一次備齊人氣組合"
+          }
         }
       },
       "block_order": [
         "shelf_01",
         "shelf_02",
-        "shelf_03",
         "shelf_04",
         "shelf_06",
         "shelf_05",
-        "shelf_07"
+        "shelf_07",
+        "shelf_03"
       ],
       "name": "APGO · 分類商品列 v2",
       "settings": {
