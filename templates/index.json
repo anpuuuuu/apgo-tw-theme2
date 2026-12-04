@@ -221,15 +221,6 @@
             "alt": "百年好合婚禮限定款"
           }
         },
-        "banner_JKfYDp": {
-          "type": "banner",
-          "name": "消費賺點數 正品免費換",
-          "settings": {
-            "image": "shopify://shop_images/APGO__banner.png",
-            "link": "https://club.apgo.tw/",
-            "alt": "消費賺點數 正品免費換"
-          }
-        },
         "banner_cDcnCA": {
           "type": "banner",
           "name": "袋裝-超級洗衣精買4送2、買6送3",
@@ -246,6 +237,15 @@
             "image": "shopify://shop_images/iPhone-Duo_d6e996f7-2be0-4220-9c3e-6b0311d4b9cc.png",
             "link": "",
             "alt": "百年好合．幸福集字卡．全館消費滿$1,000集贈送幸福集字卡1張"
+          }
+        },
+        "banner_jGTL4Q": {
+          "type": "banner",
+          "name": "洗衣精訂閱制活動",
+          "settings": {
+            "image": "shopify://shop_images/BN-1920-3.png",
+            "link": "https://sub.apgo.tw/",
+            "alt": "洗衣精訂閱制活動"
           }
         },
         "banner_CXPEDn": {
@@ -266,13 +266,13 @@
             "alt": "vip分級會員優惠"
           }
         },
-        "banner_jGTL4Q": {
+        "banner_JKfYDp": {
           "type": "banner",
-          "name": "洗衣精訂閱制活動",
+          "name": "消費賺點數 正品免費換",
           "settings": {
-            "image": "shopify://shop_images/BN-1920-3.png",
-            "link": "https://sub.apgo.tw/",
-            "alt": "洗衣精訂閱制活動"
+            "image": "shopify://shop_images/APGO__banner.png",
+            "link": "https://club.apgo.tw/",
+            "alt": "消費賺點數 正品免費換"
           }
         },
         "banner_fDyECz": {
@@ -298,12 +298,12 @@
       "block_order": [
         "banner_T8KwPX",
         "banner_AY8CwH",
-        "banner_JKfYDp",
         "banner_cDcnCA",
         "banner_QcxFn3",
+        "banner_jGTL4Q",
         "banner_CXPEDn",
         "banner_Vy3Bhj",
-        "banner_jGTL4Q",
+        "banner_JKfYDp",
         "banner_fDyECz",
         "banner_4JmTtU"
       ],
