@@ -295,6 +295,16 @@
   var purchaseQtyInput  = purchaseRoot && purchaseRoot.querySelector('[data-apgo-cc-purchase-qty-input]');
   var purchaseQtyBtns   = purchaseRoot ? $$('[data-apgo-cc-purchase-qty]', purchaseRoot) : [];
   var purchasePriceEl   = purchaseRoot && purchaseRoot.querySelector('[data-apgo-cc-purchase-price]');
+  var purchaseCompareEl = purchaseRoot && purchaseRoot.querySelector('[data-apgo-cc-purchase-compare]');
+  // Compare price follows the in-panel price card, which apgo-cc-pdp.js
+  // updates (and hides) for the selected variant.
+  function syncPurchaseCompare() {
+    if (!purchaseCompareEl) return;
+    var src = document.querySelector('[data-apgo-cc-compare]');
+    var text = src && !src.hidden ? src.textContent.trim() : '';
+    purchaseCompareEl.hidden = !text;
+    purchaseCompareEl.textContent = text;
+  }
   var purchaseImg       = purchaseRoot && purchaseRoot.querySelector('[data-apgo-cc-purchase-img]');
   var purchaseAddCta    = purchaseRoot && purchaseRoot.querySelector('[data-apgo-cc-purchase-cta="add"]');
   var purchaseBuyCta    = purchaseRoot && purchaseRoot.querySelector('[data-apgo-cc-purchase-cta="buy"]');
@@ -366,6 +376,7 @@
     // gallery is still showing the product's first image.
     var sourcePrice = document.querySelector('[data-apgo-cc-price]');
     if (sourcePrice && purchasePriceEl) purchasePriceEl.textContent = sourcePrice.textContent.trim();
+    syncPurchaseCompare();
     paintPurchaseImg(selectedVariant);
     // Sync qty value with whatever the in-panel form has
     var formQty = form.querySelector('[name="quantity"]');
@@ -472,6 +483,7 @@
         // previously selected variant's image.
         var sourcePrice = document.querySelector('[data-apgo-cc-price]');
         if (sourcePrice && purchasePriceEl) purchasePriceEl.textContent = sourcePrice.textContent.trim();
+        syncPurchaseCompare();
         paintPurchaseImg(currentVariant());
       });
     });

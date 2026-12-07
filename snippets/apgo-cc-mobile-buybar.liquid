@@ -212,8 +212,20 @@
           <span class="apgo-cc-purchase__price" data-apgo-cc-purchase-price>
             {{ product.selected_or_first_available_variant.price | money }}
           </span>
+          {%- comment -%}
+            Compare price of the selected variant only, shown while that
+            variant is discounted; apgo-cc-buybar.js copies it from the
+            in-panel price card on variant change.
+          {%- endcomment -%}
           {%- if is_on_sale -%}
-            <span class="apgo-cc-purchase__compare">{{ product.compare_at_price | money }}</span>
+            {%- assign purchase_variant = product.selected_or_first_available_variant -%}
+            {%- assign purchase_on_sale = false -%}
+            {%- if purchase_variant.compare_at_price > purchase_variant.price -%}
+              {%- assign purchase_on_sale = true -%}
+            {%- endif -%}
+            <span class="apgo-cc-purchase__compare" data-apgo-cc-purchase-compare{% unless purchase_on_sale %} hidden{% endunless %}>
+              {%- if purchase_on_sale %}{{ purchase_variant.compare_at_price | money }}{% endif -%}
+            </span>
           {%- endif -%}
         </div>
       </div>

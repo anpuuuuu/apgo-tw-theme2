@@ -53,6 +53,29 @@
       return values;
     }
 
+    // Price card sale state for the selected variant: the 限時特價 row, the
+    // struck-through compare price and the 省 pill show only when this
+    // variant's own compare_at_price is above its price (and the product
+    // carries the sale tag, passed as data-apgo-cc-sale-allowed). Amounts use
+    // the shop's money format, ${{amount_no_decimals}}, like the Liquid render.
+    var saleCard = $('[data-apgo-cc-price-card]', root);
+    function shopMoney(cents) {
+      return '$' + Math.round(Number(cents) / 100).toLocaleString('en-US');
+    }
+    function updateSaleCard(v) {
+      if (!saleCard) return;
+      var allowed = saleCard.getAttribute('data-apgo-cc-sale-allowed') === 'true';
+      var price = Number(v.price);
+      var compare = v.compare_at_price == null ? 0 : Number(v.compare_at_price);
+      var onSale = allowed && compare > price;
+      saleCard.classList.toggle('apgo-cc-pdp__price-card--sale', onSale);
+      $$('[data-apgo-cc-sale-only]', saleCard).forEach(function (el) { el.hidden = !onSale; });
+      var compareEl = $('[data-apgo-cc-compare]', saleCard);
+      var saveEl = $('[data-apgo-cc-save]', saleCard);
+      if (compareEl) compareEl.textContent = onSale ? shopMoney(compare) : '';
+      if (saveEl) saveEl.textContent = onSale ? '省 ' + shopMoney(compare - price) : '';
+    }
+
     function findVariant(values) {
       for (var i = 0; i < variants.length; i++) {
         var v = variants[i];
@@ -89,6 +112,7 @@
       currentVariantAvailable = !!v.available;
       if (variantIdInput) variantIdInput.value = v.id;
       if (priceEl) priceEl.textContent = formatMoney(v.price);
+      updateSaleCard(v);
       // Scroll the gallery track to the variant's featured_media slide so
       // the gallery shows the photo bound to this variant. The track is
       // initialized later in this section, so we resolve elements lazily.

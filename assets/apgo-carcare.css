@@ -1119,6 +1119,13 @@ body.apgo-cc-skin .apgo-cc-pdp {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* Sale-only parts (限時特價 row, compare price, 省 pill) carry [hidden]
+   while the selected variant is not discounted; the display rules above
+   would otherwise keep them on screen. Same for the mobile panel's compare. */
+.apgo-cc-pdp__price-card [hidden],
+.apgo-cc-purchase__compare[hidden] {
+  display: none !important;
+}
 /* "限時特價" eyebrow on the top row (spec §1.4 A) */
 .apgo-cc-pdp__price-label {
   font-size: 12px;
