@@ -275,15 +275,6 @@
             "alt": "APGO評價募集活動"
           }
         },
-        "banner_JKfYDp": {
-          "type": "banner",
-          "name": "消費賺點數 正品免費換",
-          "settings": {
-            "image": "shopify://shop_images/APGO__banner.png",
-            "link": "https://club.apgo.tw/",
-            "alt": "消費賺點數 正品免費換"
-          }
-        },
         "banner_fDyECz": {
           "type": "banner",
           "name": "防詐騙宣導",
@@ -291,6 +282,16 @@
             "image": "shopify://shop_images/1920x1080_APGO.png",
             "link": "",
             "alt": ""
+          }
+        },
+        "banner_JKfYDp": {
+          "type": "banner",
+          "name": "消費賺點數 正品免費換",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/APGO__banner.png",
+            "link": "https://club.apgo.tw/",
+            "alt": "消費賺點數 正品免費換"
           }
         },
         "banner_Vy3Bhj": {
@@ -353,8 +354,8 @@
         "banner_cDcnCA",
         "banner_h97mnK",
         "banner_T8KwPX",
-        "banner_JKfYDp",
         "banner_fDyECz",
+        "banner_JKfYDp",
         "banner_Vy3Bhj",
         "banner_CXPEDn",
         "banner_AY8CwH",
