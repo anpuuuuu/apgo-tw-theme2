@@ -212,6 +212,15 @@
             "alt": "葉氏鍍膜．買一送二 優惠價$2,000"
           }
         },
+        "banner_T6Ntbw": {
+          "type": "banner",
+          "name": "雙12限定鉅獻🎖️【葉氏鍍膜・終極旗艦禮組】",
+          "settings": {
+            "image": "shopify://shop_images/1920x1080___0.png",
+            "link": "shopify://products/雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組",
+            "alt": "雙12限定鉅獻🎖️【葉氏鍍膜・終極旗艦禮組】"
+          }
+        },
         "banner_QcxFn3": {
           "type": "banner",
           "name": "【雙12限定】雙12 誓約限定款鍍膜 買一送一  ",
@@ -317,6 +326,7 @@
       },
       "block_order": [
         "banner_hyXM7J",
+        "banner_T6Ntbw",
         "banner_QcxFn3",
         "banner_4hnng6",
         "banner_cDcnCA",
