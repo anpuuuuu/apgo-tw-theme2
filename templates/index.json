@@ -203,15 +203,6 @@
     "apgo_cc_badge_carousel": {
       "type": "apgo-cc-badge-carousel",
       "blocks": {
-        "banner_cDcnCA": {
-          "type": "banner",
-          "name": "超級洗衣精(罐裝) 任選5罐 優惠價$1212",
-          "settings": {
-            "image": "shopify://shop_images/1212__1920x1080_0_7036272d-ae2b-49af-a3bb-83eb21df5409.png",
-            "link": "shopify://collections/超級洗衣精系列",
-            "alt": "超級洗衣精(罐裝) 任選5罐 優惠價$1212"
-          }
-        },
         "banner_QcxFn3": {
           "type": "banner",
           "name": "【雙12限定】雙12 誓約限定款鍍膜 買一送一  ",
@@ -221,22 +212,22 @@
             "alt": "【雙12限定】雙12 誓約限定款鍍膜 買一送一"
           }
         },
-        "banner_T8KwPX": {
+        "banner_4hnng6": {
           "type": "banner",
-          "name": "APGO好評回饋$250",
+          "name": "［雙12限定］小資輕奢寵車禮組",
           "settings": {
-            "image": "shopify://shop_images/1920_0.jpg",
-            "link": "shopify://pages/campaign20260803",
-            "alt": "APGO評價募集活動"
+            "image": "shopify://shop_images/1920x1080_0.png",
+            "link": "shopify://products/雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組-副本",
+            "alt": "［雙12限定］小資輕奢寵車禮組(汽、機車適用) 優惠價$1580"
           }
         },
-        "banner_AY8CwH": {
+        "banner_cDcnCA": {
           "type": "banner",
-          "name": "百年好合婚禮限定款",
+          "name": "超級洗衣精(罐裝) 任選5罐 優惠價$1212",
           "settings": {
-            "image": "shopify://shop_images/APGO___1920x1080___0.png",
-            "link": "shopify://products/百年好合禮組",
-            "alt": "百年好合婚禮限定款"
+            "image": "shopify://shop_images/1212__1920x1080_0_7036272d-ae2b-49af-a3bb-83eb21df5409.png",
+            "link": "shopify://collections/超級洗衣精系列",
+            "alt": "超級洗衣精(罐裝) 任選5罐 優惠價$1212"
           }
         },
         "banner_jGTL4Q": {
@@ -266,13 +257,13 @@
             "alt": "vip分級會員優惠"
           }
         },
-        "banner_JKfYDp": {
+        "banner_T8KwPX": {
           "type": "banner",
-          "name": "消費賺點數 正品免費換",
+          "name": "APGO好評回饋$250",
           "settings": {
-            "image": "shopify://shop_images/APGO__banner.png",
-            "link": "https://club.apgo.tw/",
-            "alt": "消費賺點數 正品免費換"
+            "image": "shopify://shop_images/1920_0.jpg",
+            "link": "shopify://pages/campaign20260803",
+            "alt": "APGO評價募集活動"
           }
         },
         "banner_fDyECz": {
@@ -282,6 +273,25 @@
             "image": "shopify://shop_images/1920x1080_APGO.png",
             "link": "",
             "alt": ""
+          }
+        },
+        "banner_JKfYDp": {
+          "type": "banner",
+          "name": "消費賺點數 正品免費換",
+          "settings": {
+            "image": "shopify://shop_images/APGO__banner.png",
+            "link": "https://club.apgo.tw/",
+            "alt": "消費賺點數 正品免費換"
+          }
+        },
+        "banner_AY8CwH": {
+          "type": "banner",
+          "name": "百年好合婚禮限定款",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/APGO___1920x1080___0.png",
+            "link": "shopify://products/百年好合禮組",
+            "alt": "百年好合婚禮限定款"
           }
         },
         "banner_4JmTtU": {
@@ -296,15 +306,16 @@
         }
       },
       "block_order": [
-        "banner_cDcnCA",
         "banner_QcxFn3",
-        "banner_T8KwPX",
-        "banner_AY8CwH",
+        "banner_4hnng6",
+        "banner_cDcnCA",
         "banner_jGTL4Q",
         "banner_CXPEDn",
         "banner_Vy3Bhj",
-        "banner_JKfYDp",
+        "banner_T8KwPX",
         "banner_fDyECz",
+        "banner_JKfYDp",
+        "banner_AY8CwH",
         "banner_4JmTtU"
       ],
       "settings": {
