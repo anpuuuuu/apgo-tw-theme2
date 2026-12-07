@@ -257,6 +257,15 @@
             "alt": "超級洗衣精(罐裝) 任選5罐 優惠價$1212"
           }
         },
+        "banner_h97mnK": {
+          "type": "banner",
+          "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980 ",
+          "settings": {
+            "image": "shopify://shop_images/1920x1080_0_ab16c85d-7955-4ee3-b5a8-63ade67f1dec.png",
+            "link": "shopify://products/二代升級版-鈦晶鍍膜",
+            "alt": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980"
+          }
+        },
         "banner_T8KwPX": {
           "type": "banner",
           "name": "APGO好評回饋$250",
@@ -342,6 +351,7 @@
         "banner_hyXM7J",
         "banner_T6Ntbw",
         "banner_cDcnCA",
+        "banner_h97mnK",
         "banner_T8KwPX",
         "banner_JKfYDp",
         "banner_fDyECz",
