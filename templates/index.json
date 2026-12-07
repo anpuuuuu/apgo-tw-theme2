@@ -266,15 +266,6 @@
             "alt": "APGO評價募集活動"
           }
         },
-        "banner_Vy3Bhj": {
-          "type": "banner",
-          "name": "vip分級會員優惠",
-          "settings": {
-            "image": "shopify://shop_images/APGO_81f23450-55c3-4cd5-a08e-9129cb558314.png",
-            "link": "shopify://pages/apgo-vipmembership",
-            "alt": "vip分級會員優惠"
-          }
-        },
         "banner_JKfYDp": {
           "type": "banner",
           "name": "消費賺點數 正品免費換",
@@ -291,6 +282,16 @@
             "image": "shopify://shop_images/1920x1080_APGO.png",
             "link": "",
             "alt": ""
+          }
+        },
+        "banner_Vy3Bhj": {
+          "type": "banner",
+          "name": "vip分級會員優惠",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/APGO_81f23450-55c3-4cd5-a08e-9129cb558314.png",
+            "link": "shopify://pages/apgo-vipmembership",
+            "alt": "vip分級會員優惠"
           }
         },
         "banner_CXPEDn": {
@@ -342,9 +343,9 @@
         "banner_T6Ntbw",
         "banner_cDcnCA",
         "banner_T8KwPX",
-        "banner_Vy3Bhj",
         "banner_JKfYDp",
         "banner_fDyECz",
+        "banner_Vy3Bhj",
         "banner_CXPEDn",
         "banner_AY8CwH",
         "banner_jGTL4Q",
