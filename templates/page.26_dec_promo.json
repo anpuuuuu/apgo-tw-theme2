@@ -444,28 +444,6 @@
             "vertical_cards_per_view": "2.5"
           }
         },
-        "product_grid_T4apH3": {
-          "type": "product_grid",
-          "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980",
-          "settings": {
-            "custom_anchor_id": "",
-            "section_title": "二代升級版．鈦晶鍍膜",
-            "nav_label_override": "",
-            "section_icon": "fa-box",
-            "banner_img": "shopify://shop_images/1080x1080_0_2c3731a2-5348-4eb4-8e26-712c3787a9a9.png",
-            "show_banner": true,
-            "banner_spacing_top": true,
-            "banner_spacing_bottom": true,
-            "product_list": [
-              "二代升級版-鈦晶鍍膜"
-            ],
-            "variant_ids": "",
-            "card_tag": "贈鍍膜布+珊瑚絨毛巾",
-            "card_layout": "horizontal",
-            "vertical_rows": "1",
-            "vertical_cards_per_view": "2.5"
-          }
-        },
         "product_grid_ETYEmU": {
           "type": "product_grid",
           "name": "雙12 誓約限定款鍍膜 買一送一  ",
@@ -500,7 +478,9 @@
             "show_banner": true,
             "banner_spacing_top": true,
             "banner_spacing_bottom": true,
-            "product_list": [],
+            "product_list": [
+              "雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組-副本"
+            ],
             "variant_ids": "",
             "card_tag": "汽、機車族皆適用",
             "card_layout": "horizontal",
@@ -531,6 +511,28 @@
             "variant_ids": "",
             "card_tag": "TAG",
             "card_layout": "vertical",
+            "vertical_rows": "1",
+            "vertical_cards_per_view": "2.5"
+          }
+        },
+        "product_grid_T4apH3": {
+          "type": "product_grid",
+          "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980",
+          "settings": {
+            "custom_anchor_id": "",
+            "section_title": "二代升級版．鈦晶鍍膜",
+            "nav_label_override": "",
+            "section_icon": "fa-box",
+            "banner_img": "shopify://shop_images/1080x1080_0_2c3731a2-5348-4eb4-8e26-712c3787a9a9.png",
+            "show_banner": true,
+            "banner_spacing_top": true,
+            "banner_spacing_bottom": true,
+            "product_list": [
+              "二代升級版-鈦晶鍍膜"
+            ],
+            "variant_ids": "",
+            "card_tag": "贈鍍膜布+珊瑚絨毛巾",
+            "card_layout": "horizontal",
             "vertical_rows": "1",
             "vertical_cards_per_view": "2.5"
           }
@@ -1258,10 +1260,10 @@
         "product_grid_QPdkWT",
         "product_grid_n6jT6p",
         "product_grid_KJwfcG",
-        "product_grid_T4apH3",
         "product_grid_ETYEmU",
         "product_grid_akMdDy",
         "product_grid_XMR9K3",
+        "product_grid_T4apH3",
         "product_grid_bY6hrM",
         "product_grid_GPGTkE",
         "product_grid_Nb3Jn3",
