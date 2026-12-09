@@ -399,8 +399,8 @@
           "type": "item",
           "name": "顧客好評",
           "settings": {
-            "label": "顧客好評",
-            "link": "shopify://pages/customer-reviews",
+            "label": "雙12活動",
+            "link": "shopify://pages/2026_dec_promo",
             "builtin": "promo"
           }
         },
