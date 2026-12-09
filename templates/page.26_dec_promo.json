@@ -491,6 +491,7 @@
         "product_grid_XMR9K3": {
           "type": "product_grid",
           "name": "超級洗衣精(罐裝) 任選5罐 優惠價$1212",
+          "disabled": true,
           "settings": {
             "custom_anchor_id": "",
             "section_title": "人氣夯品✨囤貨必搶",
