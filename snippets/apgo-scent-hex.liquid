@@ -10,8 +10,18 @@
   Compare on the part before the first bracket instead — full-width （ and
   half-width ( both — so renaming on either side no longer needs a code change.
 
+  Lookup order:
+    1. shop.metafields.apgo.scents (香氛色票), matched on the bracket-stripped name
+    2. the hardcoded safety net for the original six scents
+    3. the colour set on the option value itself in the admin — the Shopify
+       顏色 entry the 香味 option is linked to — so a new scent only needs that
+       entry, not a 香氛色票 as well
+    4. beige
+
   Accepts:
-    name — the option value, e.g. '淨心棉花（預購）'
+    name — the option value, e.g. '淨心棉花（預購）'. Pass the option value
+           object from option.values (not just its text) so step 3 can read
+           its swatch; a plain string skips step 3.
 
   Usage:
     {%- capture swatch_color -%}{%- render 'apgo-scent-hex', name: value -%}{%- endcapture -%}
@@ -48,9 +58,15 @@
         assign out = '#DAE0CE'
       when '薰衣紫戀'
         assign out = '#D6CFDD'
-      else
-        assign out = '#E8DFC9'
     endcase
+  endif
+
+  if out == blank and name.swatch.color
+    assign out = 'rgb(' | append: name.swatch.color.rgb | append: ')'
+  endif
+
+  if out == blank
+    assign out = '#E8DFC9'
   endif
 
   echo out
