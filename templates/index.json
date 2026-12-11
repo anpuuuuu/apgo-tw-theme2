@@ -203,6 +203,15 @@
     "apgo_cc_badge_carousel": {
       "type": "apgo-cc-badge-carousel",
       "blocks": {
+        "banner_cDcnCA": {
+          "type": "banner",
+          "name": "香水洗衣精 任選6罐 優惠價$1800",
+          "settings": {
+            "image": "shopify://shop_images/APGO______1920x1080__0.png",
+            "link": "shopify://collections/香水洗衣精",
+            "alt": "香水洗衣精 任選6罐 優惠價$1800"
+          }
+        },
         "banner_Dcd7XC": {
           "type": "banner",
           "name": "雙12超殺銅板價，指定款清潔藥劑$69、$99",
@@ -246,16 +255,6 @@
             "image": "shopify://shop_images/1920x1080___0.png",
             "link": "shopify://products/雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組",
             "alt": "雙12限定鉅獻🎖️【葉氏鍍膜・終極旗艦禮組】"
-          }
-        },
-        "banner_cDcnCA": {
-          "type": "banner",
-          "name": "香水洗衣精 任選6罐 優惠價$1800",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/APGO______1920x1080__0.png",
-            "link": "shopify://collections/香水洗衣精",
-            "alt": "香水洗衣精 任選6罐 優惠價$1800"
           }
         },
         "banner_h97mnK": {
@@ -357,12 +356,12 @@
         }
       },
       "block_order": [
+        "banner_cDcnCA",
         "banner_Dcd7XC",
         "banner_QcxFn3",
         "banner_4hnng6",
         "banner_hyXM7J",
         "banner_T6Ntbw",
-        "banner_cDcnCA",
         "banner_h97mnK",
         "banner_J9CBpr",
         "banner_fDyECz",
