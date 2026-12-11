@@ -519,18 +519,18 @@
     "apgo_home_bestsellers_v2": {
       "type": "apgo-home-bestsellers-v2",
       "blocks": {
-        "product_PWDKd9": {
-          "type": "product",
-          "name": "雙12限定鉅獻 【葉氏鍍膜・終極旗艦禮組】",
-          "settings": {
-            "product": "雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組"
-          }
-        },
         "product_jGiJgd": {
           "type": "product",
           "name": "雙12超殺銅板價",
           "settings": {
             "product": "雙12超殺銅板價✨-69-99-限量搶購"
+          }
+        },
+        "product_PWDKd9": {
+          "type": "product",
+          "name": "雙12限定鉅獻 【葉氏鍍膜・終極旗艦禮組】",
+          "settings": {
+            "product": "雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組"
           }
         },
         "product_QY77jd": {
@@ -589,6 +589,7 @@
         "product_BdDF6q": {
           "type": "product",
           "name": "原子鍍膜",
+          "disabled": true,
           "settings": {
             "product": "atomic-coating"
           }
@@ -603,8 +604,8 @@
         }
       },
       "block_order": [
-        "product_PWDKd9",
         "product_jGiJgd",
+        "product_PWDKd9",
         "product_QY77jd",
         "product_TKakLt",
         "bestseller_03",
