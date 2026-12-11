@@ -519,6 +519,13 @@
     "apgo_home_bestsellers_v2": {
       "type": "apgo-home-bestsellers-v2",
       "blocks": {
+        "product_jGiJgd": {
+          "type": "product",
+          "name": "雙12超殺銅板價",
+          "settings": {
+            "product": "雙12超殺銅板價✨-69-99-限量搶購"
+          }
+        },
         "product_QY77jd": {
           "type": "product",
           "settings": {
@@ -559,13 +566,6 @@
             "product": "apgo-g11-plus"
           }
         },
-        "product_pyUGAA": {
-          "type": "product",
-          "name": "雙11超殺銅板價",
-          "settings": {
-            "product": "20261111-335577"
-          }
-        },
         "product_jzaqEn": {
           "type": "product",
           "settings": {
@@ -592,20 +592,29 @@
           "settings": {
             "product": "atomic-coating"
           }
+        },
+        "product_pyUGAA": {
+          "type": "product",
+          "name": "雙11超殺銅板價",
+          "disabled": true,
+          "settings": {
+            "product": "20261111-335577"
+          }
         }
       },
       "block_order": [
+        "product_jGiJgd",
         "product_QY77jd",
         "bestseller_03",
         "product_LCTmWe",
         "product_dfzhfF",
         "product_HAnc6c",
         "product_z9bfRw",
-        "product_pyUGAA",
         "product_jzaqEn",
         "product_iEzaFp",
         "product_LAkYiA",
-        "product_BdDF6q"
+        "product_BdDF6q",
+        "product_pyUGAA"
       ],
       "name": "APGO · 熱銷商品 v2",
       "settings": {
