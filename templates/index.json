@@ -519,6 +519,13 @@
     "apgo_home_bestsellers_v2": {
       "type": "apgo-home-bestsellers-v2",
       "blocks": {
+        "product_PWDKd9": {
+          "type": "product",
+          "name": "雙12限定鉅獻 【葉氏鍍膜・終極旗艦禮組】",
+          "settings": {
+            "product": "雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組"
+          }
+        },
         "product_jGiJgd": {
           "type": "product",
           "name": "雙12超殺銅板價",
@@ -536,20 +543,6 @@
           "type": "product",
           "settings": {
             "product": "限時優惠-玻璃去油鍍膜組v2"
-          }
-        },
-        "product_LCTmWe": {
-          "type": "product",
-          "name": "極光鍍膜3建$1111",
-          "settings": {
-            "product": "aurora-coating"
-          }
-        },
-        "product_dfzhfF": {
-          "type": "product",
-          "name": "3888汽車禮組",
-          "settings": {
-            "product": "20261111-3888"
           }
         },
         "product_HAnc6c": {
@@ -603,11 +596,10 @@
         }
       },
       "block_order": [
+        "product_PWDKd9",
         "product_jGiJgd",
         "product_QY77jd",
         "bestseller_03",
-        "product_LCTmWe",
-        "product_dfzhfF",
         "product_HAnc6c",
         "product_z9bfRw",
         "product_jzaqEn",
