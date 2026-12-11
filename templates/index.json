@@ -539,6 +539,13 @@
             "product": "百年好合禮組"
           }
         },
+        "product_TKakLt": {
+          "type": "product",
+          "name": "【買一送二】🤵婚禮限定💗葉式鍍膜 Yes I 鍍",
+          "settings": {
+            "product": "婚禮限定-葉式鍍膜"
+          }
+        },
         "bestseller_03": {
           "type": "product",
           "settings": {
@@ -599,6 +606,7 @@
         "product_PWDKd9",
         "product_jGiJgd",
         "product_QY77jd",
+        "product_TKakLt",
         "bestseller_03",
         "product_HAnc6c",
         "product_z9bfRw",
