@@ -358,6 +358,83 @@
         syncCsArrows();
       }
 
+      // Mouse drag-to-scroll for desktop. Touch already scrolls natively, so
+      // only mouse pointers are handled. Snap is off while the strip follows
+      // the mouse; on release it glides to the next card in the drag direction.
+      // A drag never opens the lightbox; a plain click still does.
+      if (csTrack) {
+        var csDrag = null;
+        var csGen = 0;
+        var csSuppressClick = false;
+        var csSnapTarget = function (dir) {
+          var cards = csTrack.children;
+          var max = csTrack.scrollWidth - csTrack.clientWidth;
+          var x = csTrack.scrollLeft;
+          if (!cards.length || x >= max - 1) return max;
+          var base = cards[0].offsetLeft;
+          for (var i = 0; i < cards.length - 1; i++) {
+            var a = cards[i].offsetLeft - base;
+            var b = cards[i + 1].offsetLeft - base;
+            if (x < b) {
+              var f = (x - a) / (b - a);
+              var pick = dir > 0 ? (f > 0.15 ? b : a) : dir < 0 ? (f < 0.85 ? a : b) : (f < 0.5 ? a : b);
+              return Math.min(pick, max);
+            }
+          }
+          return max;
+        };
+        var csSettle = function (dir) {
+          var gen = csGen;
+          var target = csSnapTarget(dir);
+          var timer;
+          var done = function () {
+            csTrack.removeEventListener('scrollend', done);
+            clearTimeout(timer);
+            if (gen === csGen) csTrack.classList.remove('is-dragging');
+          };
+          if (Math.abs(csTrack.scrollLeft - target) < 2) return done();
+          if ('onscrollend' in window) csTrack.addEventListener('scrollend', done);
+          timer = setTimeout(done, 700);
+          csTrack.scrollTo({ left: target, behavior: 'smooth' });
+        };
+        csTrack.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          csGen++;
+          csDrag = { id: e.pointerId, x: e.clientX, left: csTrack.scrollLeft, moved: false, dir: 0 };
+        });
+        csTrack.addEventListener('pointermove', function (e) {
+          if (!csDrag || e.pointerId !== csDrag.id) return;
+          if (!(e.buttons & 1)) { csDrag = null; return; }
+          var dx = e.clientX - csDrag.x;
+          if (!csDrag.moved) {
+            if (Math.abs(dx) < 6) return;
+            csDrag.moved = true;
+            csTrack.classList.add('is-dragging');
+            try { csTrack.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          csDrag.dir = dx < 0 ? 1 : -1;
+          csTrack.scrollLeft = csDrag.left - dx;
+        });
+        var csRelease = function (e) {
+          if (!csDrag || e.pointerId !== csDrag.id) return;
+          var drag = csDrag;
+          csDrag = null;
+          if (!drag.moved) return;
+          csSuppressClick = true;
+          setTimeout(function () { csSuppressClick = false; }, 0);
+          csSettle(drag.dir);
+        };
+        csTrack.addEventListener('pointerup', csRelease);
+        csTrack.addEventListener('pointercancel', csRelease);
+        csTrack.addEventListener('click', function (e) {
+          if (!csSuppressClick) return;
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+        // Stop the browser's own image drag (ghost picture) from taking over.
+        csTrack.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      }
+
       var csDialog = $('[data-apgo-cs-dialog]', csPanel);
       if (csDialog && typeof csDialog.showModal === 'function') {
         var csImg = $('[data-apgo-cs-lb-img]', csDialog);

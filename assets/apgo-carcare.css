@@ -1887,6 +1887,9 @@ body.apgo-cc-skin .apgo-cc-pdp__tab-bar {
   overscroll-behavior-x: contain;
 }
 .apgo-cs__track::-webkit-scrollbar { display: none; }
+/* Desktop mouse drag (apgo-cc-pdp.js): snap is off while the strip follows the mouse */
+.apgo-cs__track.is-dragging { scroll-snap-type: none; cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.apgo-cs__track.is-dragging .apgo-cs__open { cursor: grabbing; }
 .apgo-cs__card { scroll-snap-align: start; min-width: 0; }
 .apgo-cs__open {
   display: flex;
