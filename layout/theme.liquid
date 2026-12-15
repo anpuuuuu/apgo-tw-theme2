@@ -216,11 +216,6 @@
             n++;
           }
         });
-        if (n > 0 && typeof fetch !== 'undefined') {
-          // #region agent log
-          fetch('http://127.0.0.1:7936/ingest/5f767d82-ba44-49e5-a88e-d8d894c8c7d7',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'bc1222'},body:JSON.stringify({sessionId:'bc1222',location:'theme.liquid:preview-rewrite',message:'links_rewritten_to_preview',data:{count:n},timestamp:Date.now(),hypothesisId:'A'})}).catch(function(){});
-          // #endregion
-        }
       }
       document.addEventListener('click', function(e) {
         var a = e.target && e.target.closest ? e.target.closest('a') : null;
@@ -228,9 +223,6 @@
         var to = toPreviewUrl(a.href);
         if (to) {
           e.preventDefault();
-          // #region agent log
-          if (typeof fetch !== 'undefined') fetch('http://127.0.0.1:7936/ingest/5f767d82-ba44-49e5-a88e-d8d894c8c7d7',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'bc1222'},body:JSON.stringify({sessionId:'bc1222',location:'theme.liquid:preview-click',message:'click_kept_on_preview',data:{to:to},timestamp:Date.now(),hypothesisId:'B'})}).catch(function(){});
-          // #endregion
           window.location.assign(to);
         }
       }, true);
