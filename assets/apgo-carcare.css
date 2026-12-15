@@ -1967,6 +1967,8 @@ body.apgo-cc-skin .apgo-cc-pdp__tab-bar {
 @media (max-width: 749px) {
   .apgo-cs__heading { font-size: 18px; }
   .apgo-cs__track { grid-auto-columns: 62vw; gap: 10px; }
+  /* Phones swipe the strip; the peeking next card is the cue. */
+  .apgo-cs__nav { display: none; }
 }
 
 /* Lightbox */
