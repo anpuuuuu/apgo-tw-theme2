@@ -396,9 +396,9 @@
       "blocks": {
         "qn_promo": {
           "type": "item",
-          "name": "顧客好評",
+          "name": "年終出清🔥",
           "settings": {
-            "label": "雙12活動",
+            "label": "年終出清🔥",
             "link": "shopify://pages/2026_dec_promo",
             "builtin": "promo"
           }
