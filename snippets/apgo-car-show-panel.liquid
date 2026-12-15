@@ -5,7 +5,9 @@
   (arrows + photo lightbox), styles in assets/apgo-carcare.css (.apgo-cs__*).
 
   Params:
-    handles    - array of apgo_car_show handles to show, in order
+    posts      - the product's apgo.car_show list (apgo_car_show metaobjects), in order
+    total      - how many of them have a photo (for the subtitle)
+    limit      - most cards to show
     kicker     - small label above the heading (optional)
     heading    - panel heading (optional)
     link       - "see more" URL (defaults to the 全民曬車牆 page)
@@ -20,7 +22,7 @@
     {%- if heading != blank -%}
       <h2 class="apgo-cc-pdp__panel-heading apgo-cs__heading">{{ heading | escape }}</h2>
     {%- endif -%}
-    <p class="apgo-cc-pdp__panel-sub apgo-cs__sub">{{ handles.size }} 位車主用過這款，照片由車主上傳到全民曬車牆</p>
+    <p class="apgo-cc-pdp__panel-sub apgo-cs__sub">{{ total }} 位車主用過這款，照片由車主上傳到全民曬車牆</p>
   </div>
   <div class="apgo-cs__nav" data-apgo-cs-nav hidden>
     <button type="button" class="apgo-cs__arrow" data-apgo-cs-prev aria-label="上一張">
@@ -33,10 +35,12 @@
 </div>
 
 <ul class="apgo-cs__track" data-apgo-cs-track>
-  {%- for h in handles -%}
-    {%- assign post = shop.metaobjects.apgo_car_show[h] -%}
+  {%- assign shown = 0 -%}
+  {%- for post in posts -%}
+    {%- if shown >= limit -%}{%- break -%}{%- endif -%}
     {%- assign photo = post.photo.value -%}
     {%- if photo == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign shown = shown | plus: 1 -%}
     {%- assign owner = post.owner.value | default: '車友' -%}
     {%- capture who_line -%}{{ owner }}{%- if post.model.value != blank -%}｜{{ post.model.value }}{%- endif -%}{%- endcapture -%}
     <li class="apgo-cs__card">

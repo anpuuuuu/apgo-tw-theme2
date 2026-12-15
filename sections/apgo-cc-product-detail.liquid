@@ -518,36 +518,35 @@
   {%- endif -%}
 
   {%- comment -%}
-    車友實拍: approved 全民曬車牆 posts (metaobject apgo_car_show, 內容 →
-    中繼物件 → 車友實拍) whose 使用商品 list includes this product.
-    Collected as handles; snippets/apgo-car-show-panel renders them.
+    車友實拍: approved 全民曬車牆 posts for this product, read from the
+    product's apgo.car_show list (metaobjects apgo_car_show). The
+    apgo-car-show-sync worker keeps those lists in step with the wall and the
+    曬車商品對應 entries; snippets/apgo-car-show-panel renders them.
     car_show_pos (section setting): 'above_tabs' shows them as a block of
     its own between 商品實測影片 and the tab bar; 'first' / 'after_desc' /
     'last' make it a tab at that spot instead.
   {%- endcomment -%}
   {%- assign has_car_show = false -%}
   {%- assign car_show_pos = section.settings.car_show_position | default: 'above_tabs' -%}
-  {%- if section.settings.show_car_show -%}
-    {%- assign car_show_limit = section.settings.car_show_limit | default: 12 -%}
-    {%- capture car_show_list -%}
-      {%- for post in shop.metaobjects.apgo_car_show.values -%}
-        {%- if post.photo.value == blank -%}{%- continue -%}{%- endif -%}
-        {%- for p in post.products.value -%}
-          {%- if p.id == product.id -%}{{ post.system.handle }},{%- break -%}{%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    {%- endcapture -%}
-    {%- assign car_show_handles = car_show_list | split: ',' | compact | slice: 0, car_show_limit -%}
-    {%- if car_show_handles.size > 0 -%}{%- assign has_car_show = true -%}{%- endif -%}
+  {%- assign car_show_posts = product.metafields.apgo.car_show.value -%}
+  {%- assign car_show_count = 0 -%}
+  {%- if section.settings.show_car_show and car_show_posts != blank -%}
+    {%- for post in car_show_posts -%}
+      {%- if post.photo.value != blank -%}{%- assign car_show_count = car_show_count | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if car_show_count > 0 -%}{%- assign has_car_show = true -%}{%- endif -%}
   {%- endif -%}
   {%- if has_car_show -%}
+  {%- assign car_show_limit = section.settings.car_show_limit | default: 12 -%}
   {%- capture car_show_tab -%}
-    <button type="button" class="apgo-cc-pdp__tab apgo-cc-pdp__tab--carshow%ACTIVE%" role="tab" data-apgo-cc-tab="carshow">車友實拍<span class="apgo-cc-pdp__tab-count">{{ car_show_handles.size }}</span></button>
+    <button type="button" class="apgo-cc-pdp__tab apgo-cc-pdp__tab--carshow%ACTIVE%" role="tab" data-apgo-cc-tab="carshow">車友實拍<span class="apgo-cc-pdp__tab-count">{{ car_show_count }}</span></button>
   {%- endcapture -%}
   {%- capture car_show_panel -%}
     <div class="apgo-cc-pdp__tab-panel apgo-cc-pdp__tab-panel--carshow%ACTIVE%" data-apgo-cc-panel="carshow" data-apgo-cs-root id="car-show">
       {%- render 'apgo-car-show-panel',
-          handles: car_show_handles,
+          posts: car_show_posts,
+          total: car_show_count,
+          limit: car_show_limit,
           kicker: section.settings.car_show_kicker,
           heading: section.settings.car_show_heading,
           link: section.settings.car_show_link,
@@ -562,7 +561,9 @@
   {%- if has_car_show and car_show_pos == 'above_tabs' -%}
     <section class="apgo-cc-pdp__carshow" data-apgo-cs-root id="car-show" aria-label="車友實拍">
       {%- render 'apgo-car-show-panel',
-          handles: car_show_handles,
+          posts: car_show_posts,
+          total: car_show_count,
+          limit: car_show_limit,
           kicker: section.settings.car_show_kicker,
           heading: section.settings.car_show_heading,
           link: section.settings.car_show_link,
@@ -795,7 +796,7 @@
     { "type": "text", "id": "desc_heading", "label": "大標（留空則不顯示）" },
 
     { "type": "header", "content": "車友實拍" },
-    { "type": "paragraph", "content": "顯示「全民曬車牆」審核通過的作品。作品在 內容 → 中繼物件 → 車友實拍 編輯，「使用商品」選了哪些商品，就出現在那些商品頁。沒有作品的商品不顯示。" },
+    { "type": "paragraph", "content": "顯示「全民曬車牆」審核通過的作品，由同步程式每 15 分鐘自動匯入（內容 → 中繼物件 → 車友實拍）。作品出現在哪些商品頁，依「曬車商品對應」決定。沒有作品的商品不顯示。" },
     { "type": "checkbox", "id": "show_car_show", "label": "顯示「車友實拍」", "default": true },
     { "type": "select", "id": "car_show_position", "label": "顯示位置", "default": "above_tabs", "options": [
       { "value": "above_tabs", "label": "商品實測影片下方、分頁列上方（獨立區塊）" },
