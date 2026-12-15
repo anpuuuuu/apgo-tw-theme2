@@ -1830,6 +1830,17 @@ body.apgo-cc-skin .apgo-cc-pdp__tab-bar {
   line-height: 18px;
   text-align: center;
 }
+/* Standalone block between 商品實測影片 and the tab bar (position above_tabs):
+   same rhythm as the video block — divider on top, small orange kicker,
+   18px title. */
+.apgo-cc-pdp__carshow {
+  margin: 18px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--cc-divider);
+}
+.apgo-cc-pdp__carshow .apgo-cc-pdp__panel-kicker { margin-bottom: 4px; line-height: 1.2; }
+.apgo-cc-pdp__carshow .apgo-cs__heading { font-size: 18px; margin-bottom: 6px; }
+.apgo-cc-pdp__carshow .apgo-cs__head { margin-bottom: 12px; }
 .apgo-cs__head {
   display: flex;
   align-items: flex-end;

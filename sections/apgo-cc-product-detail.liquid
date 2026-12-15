@@ -521,11 +521,12 @@
     車友實拍: approved 全民曬車牆 posts (metaobject apgo_car_show, 內容 →
     中繼物件 → 車友實拍) whose 使用商品 list includes this product.
     Collected as handles; snippets/apgo-car-show-panel renders them.
-    car_show_pos (section setting) puts the tab first (right under the
-    商品實測影片), after 商品描述, or last.
+    car_show_pos (section setting): 'above_tabs' shows them as a block of
+    its own between 商品實測影片 and the tab bar; 'first' / 'after_desc' /
+    'last' make it a tab at that spot instead.
   {%- endcomment -%}
   {%- assign has_car_show = false -%}
-  {%- assign car_show_pos = section.settings.car_show_position | default: 'first' -%}
+  {%- assign car_show_pos = section.settings.car_show_position | default: 'above_tabs' -%}
   {%- if section.settings.show_car_show -%}
     {%- assign car_show_limit = section.settings.car_show_limit | default: 12 -%}
     {%- capture car_show_list -%}
@@ -544,7 +545,7 @@
     <button type="button" class="apgo-cc-pdp__tab apgo-cc-pdp__tab--carshow%ACTIVE%" role="tab" data-apgo-cc-tab="carshow">車友實拍<span class="apgo-cc-pdp__tab-count">{{ car_show_handles.size }}</span></button>
   {%- endcapture -%}
   {%- capture car_show_panel -%}
-    <div class="apgo-cc-pdp__tab-panel apgo-cc-pdp__tab-panel--carshow%ACTIVE%" data-apgo-cc-panel="carshow" id="car-show">
+    <div class="apgo-cc-pdp__tab-panel apgo-cc-pdp__tab-panel--carshow%ACTIVE%" data-apgo-cc-panel="carshow" data-apgo-cs-root id="car-show">
       {%- render 'apgo-car-show-panel',
           handles: car_show_handles,
           kicker: section.settings.car_show_kicker,
@@ -554,8 +555,22 @@
     </div>
   {%- endcapture -%}
   {%- endif -%}
+  {%- assign car_show_in_tabs = false -%}
+  {%- if has_car_show and car_show_pos != 'above_tabs' -%}{%- assign car_show_in_tabs = true -%}{%- endif -%}
 
-  {%- if has_desc or has_usage or has_spec or has_review or has_faq or has_guide or has_car_show -%}
+  {%- comment -%} 車友實拍 as its own block, under 商品實測影片 and above the tab bar {%- endcomment -%}
+  {%- if has_car_show and car_show_pos == 'above_tabs' -%}
+    <section class="apgo-cc-pdp__carshow" data-apgo-cs-root id="car-show" aria-label="車友實拍">
+      {%- render 'apgo-car-show-panel',
+          handles: car_show_handles,
+          kicker: section.settings.car_show_kicker,
+          heading: section.settings.car_show_heading,
+          link: section.settings.car_show_link,
+          link_label: section.settings.car_show_link_label -%}
+    </section>
+  {%- endif -%}
+
+  {%- if has_desc or has_usage or has_spec or has_review or has_faq or has_guide or car_show_in_tabs -%}
   <div class="apgo-cc-pdp__tabs" data-apgo-cc-tabs>
     <div class="apgo-cc-pdp__tab-bar" role="tablist">
       {%- assign first_tab_set = false -%}
@@ -779,13 +794,14 @@
     { "type": "text", "id": "desc_kicker",  "label": "上方小字", "default": "ABOUT THE PRODUCT" },
     { "type": "text", "id": "desc_heading", "label": "大標（留空則不顯示）" },
 
-    { "type": "header", "content": "車友實拍 tab" },
-    { "type": "paragraph", "content": "顯示「全民曬車牆」審核通過的作品。作品在 內容 → 中繼物件 → 車友實拍 編輯，「使用商品」選了哪些商品，就出現在那些商品頁。沒有作品的商品不顯示這個分頁。" },
-    { "type": "checkbox", "id": "show_car_show", "label": "顯示「車友實拍」分頁", "default": true },
-    { "type": "select", "id": "car_show_position", "label": "分頁位置", "default": "first", "options": [
-      { "value": "first", "label": "第一個（緊接在商品實測影片下方）" },
-      { "value": "after_desc", "label": "商品描述之後" },
-      { "value": "last", "label": "最後一個" }
+    { "type": "header", "content": "車友實拍" },
+    { "type": "paragraph", "content": "顯示「全民曬車牆」審核通過的作品。作品在 內容 → 中繼物件 → 車友實拍 編輯，「使用商品」選了哪些商品，就出現在那些商品頁。沒有作品的商品不顯示。" },
+    { "type": "checkbox", "id": "show_car_show", "label": "顯示「車友實拍」", "default": true },
+    { "type": "select", "id": "car_show_position", "label": "顯示位置", "default": "above_tabs", "options": [
+      { "value": "above_tabs", "label": "商品實測影片下方、分頁列上方（獨立區塊）" },
+      { "value": "first", "label": "分頁：第一個" },
+      { "value": "after_desc", "label": "分頁：商品描述之後" },
+      { "value": "last", "label": "分頁：最後一個" }
     ] },
     { "type": "range", "id": "car_show_limit", "label": "最多顯示幾張", "min": 4, "max": 24, "step": 1, "default": 12 },
     { "type": "text", "id": "car_show_kicker", "label": "上方小字", "default": "REAL OWNERS" },

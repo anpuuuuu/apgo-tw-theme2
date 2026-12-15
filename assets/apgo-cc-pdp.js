@@ -335,7 +335,7 @@
     // Horizontal scroll-snap strip of owner photos. Arrow buttons page the
     // strip on desktop (hidden when everything fits); a card click opens the
     // photo large in a native <dialog> with the owner's full comment.
-    var csPanel = $('[data-apgo-cc-panel="carshow"]', root);
+    var csPanel = $('[data-apgo-cs-root]', root);
     if (csPanel) {
       var csTrack = $('[data-apgo-cs-track]', csPanel);
       var csNav = $('[data-apgo-cs-nav]', csPanel);
