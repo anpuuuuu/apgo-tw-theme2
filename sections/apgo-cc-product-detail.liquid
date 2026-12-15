@@ -517,12 +517,58 @@
     {%- endfor -%}
   {%- endif -%}
 
-  {%- if has_desc or has_usage or has_spec or has_review or has_faq or has_guide -%}
+  {%- comment -%}
+    車友實拍: approved 全民曬車牆 posts (metaobject apgo_car_show, 內容 →
+    中繼物件 → 車友實拍) whose 使用商品 list includes this product.
+    Collected as handles; snippets/apgo-car-show-panel renders them.
+    car_show_pos (section setting) puts the tab first (right under the
+    商品實測影片), after 商品描述, or last.
+  {%- endcomment -%}
+  {%- assign has_car_show = false -%}
+  {%- assign car_show_pos = section.settings.car_show_position | default: 'first' -%}
+  {%- if section.settings.show_car_show -%}
+    {%- assign car_show_limit = section.settings.car_show_limit | default: 12 -%}
+    {%- capture car_show_list -%}
+      {%- for post in shop.metaobjects.apgo_car_show.values -%}
+        {%- if post.photo.value == blank -%}{%- continue -%}{%- endif -%}
+        {%- for p in post.products.value -%}
+          {%- if p.id == product.id -%}{{ post.system.handle }},{%- break -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign car_show_handles = car_show_list | split: ',' | compact | slice: 0, car_show_limit -%}
+    {%- if car_show_handles.size > 0 -%}{%- assign has_car_show = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if has_car_show -%}
+  {%- capture car_show_tab -%}
+    <button type="button" class="apgo-cc-pdp__tab apgo-cc-pdp__tab--carshow%ACTIVE%" role="tab" data-apgo-cc-tab="carshow">車友實拍<span class="apgo-cc-pdp__tab-count">{{ car_show_handles.size }}</span></button>
+  {%- endcapture -%}
+  {%- capture car_show_panel -%}
+    <div class="apgo-cc-pdp__tab-panel apgo-cc-pdp__tab-panel--carshow%ACTIVE%" data-apgo-cc-panel="carshow" id="car-show">
+      {%- render 'apgo-car-show-panel',
+          handles: car_show_handles,
+          kicker: section.settings.car_show_kicker,
+          heading: section.settings.car_show_heading,
+          link: section.settings.car_show_link,
+          link_label: section.settings.car_show_link_label -%}
+    </div>
+  {%- endcapture -%}
+  {%- endif -%}
+
+  {%- if has_desc or has_usage or has_spec or has_review or has_faq or has_guide or has_car_show -%}
   <div class="apgo-cc-pdp__tabs" data-apgo-cc-tabs>
     <div class="apgo-cc-pdp__tab-bar" role="tablist">
       {%- assign first_tab_set = false -%}
+      {%- if has_car_show and car_show_pos == 'first' -%}
+        {{- car_show_tab | replace: '%ACTIVE%', ' is-active' -}}
+        {%- assign first_tab_set = true -%}
+      {%- endif -%}
       {%- if has_desc -%}
         <button type="button" class="apgo-cc-pdp__tab{% unless first_tab_set %} is-active{% endunless %}" role="tab" data-apgo-cc-tab="desc">商品描述</button>
+        {%- assign first_tab_set = true -%}
+      {%- endif -%}
+      {%- if has_car_show and car_show_pos == 'after_desc' -%}
+        {%- if first_tab_set -%}{{- car_show_tab | remove: '%ACTIVE%' -}}{%- else -%}{{- car_show_tab | replace: '%ACTIVE%', ' is-active' -}}{%- endif -%}
         {%- assign first_tab_set = true -%}
       {%- endif -%}
       {%- if has_usage -%}
@@ -545,9 +591,19 @@
         <button type="button" class="apgo-cc-pdp__tab apgo-cc-pdp__tab--guide{% unless first_tab_set %} is-active{% endunless %}" role="tab" data-apgo-cc-tab="guide">{{ settings.coating_guide_tab_label | default: '汽車鍍膜怎麼選' | escape }}</button>
         {%- assign first_tab_set = true -%}
       {%- endif -%}
+      {%- if has_car_show and car_show_pos == 'last' -%}
+        {%- if first_tab_set -%}{{- car_show_tab | remove: '%ACTIVE%' -}}{%- else -%}{{- car_show_tab | replace: '%ACTIVE%', ' is-active' -}}{%- endif -%}
+        {%- assign first_tab_set = true -%}
+      {%- endif -%}
     </div>
 
     {%- assign first_panel_set = false -%}
+
+    {%- comment -%} 車友實拍 — when set to be the first tab {%- endcomment -%}
+    {%- if has_car_show and car_show_pos == 'first' -%}
+      {{- car_show_panel | replace: '%ACTIVE%', ' is-active' -}}
+      {%- assign first_panel_set = true -%}
+    {%- endif -%}
 
     {%- comment -%} 商品描述 — product.description {%- endcomment -%}
     {%- if has_desc -%}
@@ -560,6 +616,11 @@
         {%- endif -%}
         <div class="apgo-cc-pdp__rte rte">{% render 'apgo-lazy-rte', html: product.description %}</div>
       </div>
+      {%- assign first_panel_set = true -%}
+    {%- endif -%}
+
+    {%- if has_car_show and car_show_pos == 'after_desc' -%}
+      {%- if first_panel_set -%}{{- car_show_panel | remove: '%ACTIVE%' -}}{%- else -%}{{- car_show_panel | replace: '%ACTIVE%', ' is-active' -}}{%- endif -%}
       {%- assign first_panel_set = true -%}
     {%- endif -%}
 
@@ -676,6 +737,11 @@
       </div>
       {%- assign first_panel_set = true -%}
     {%- endif -%}
+
+    {%- if has_car_show and car_show_pos == 'last' -%}
+      {%- if first_panel_set -%}{{- car_show_panel | remove: '%ACTIVE%' -}}{%- else -%}{{- car_show_panel | replace: '%ACTIVE%', ' is-active' -}}{%- endif -%}
+      {%- assign first_panel_set = true -%}
+    {%- endif -%}
   </div>
   {%- endif -%}
 
@@ -712,6 +778,20 @@
     { "type": "header", "content": "商品描述 tab" },
     { "type": "text", "id": "desc_kicker",  "label": "上方小字", "default": "ABOUT THE PRODUCT" },
     { "type": "text", "id": "desc_heading", "label": "大標（留空則不顯示）" },
+
+    { "type": "header", "content": "車友實拍 tab" },
+    { "type": "paragraph", "content": "顯示「全民曬車牆」審核通過的作品。作品在 內容 → 中繼物件 → 車友實拍 編輯，「使用商品」選了哪些商品，就出現在那些商品頁。沒有作品的商品不顯示這個分頁。" },
+    { "type": "checkbox", "id": "show_car_show", "label": "顯示「車友實拍」分頁", "default": true },
+    { "type": "select", "id": "car_show_position", "label": "分頁位置", "default": "first", "options": [
+      { "value": "first", "label": "第一個（緊接在商品實測影片下方）" },
+      { "value": "after_desc", "label": "商品描述之後" },
+      { "value": "last", "label": "最後一個" }
+    ] },
+    { "type": "range", "id": "car_show_limit", "label": "最多顯示幾張", "min": 4, "max": 24, "step": 1, "default": 12 },
+    { "type": "text", "id": "car_show_kicker", "label": "上方小字", "default": "REAL OWNERS" },
+    { "type": "text", "id": "car_show_heading", "label": "大標", "default": "車友實拍" },
+    { "type": "url", "id": "car_show_link", "label": "「看更多」連結", "info": "留空則連到全民曬車牆 /pages/apgo-shine。" },
+    { "type": "text", "id": "car_show_link_label", "label": "「看更多」文字", "default": "看更多車友作品・我也要曬車" },
 
     { "type": "header", "content": "影片區（apgo.demo_videos）" },
     { "type": "text", "id": "videos_heading", "label": "影片區標題", "default": "商品實測影片" },

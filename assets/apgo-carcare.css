@@ -1814,6 +1814,230 @@ body.apgo-cc-skin .apgo-cc-pdp__tab-bar {
   font-size: 13px;
   line-height: 1.6;
 }
+/* ---- 車友實拍 tab (snippets/apgo-car-show-panel) ----
+   Owner photos from 全民曬車牆 as a horizontal scroll-snap strip; arrows
+   on desktop, swipe on phones (next card peeks in); click → <dialog>. */
+.apgo-cc-pdp__tab-count {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: var(--cc-r5);
+  background: var(--cc-orange-soft-hi, rgba(255,107,26,.2));
+  color: var(--cc-orange);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.apgo-cs__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.apgo-cs__heading {
+  font-family: var(--cc-font-body);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.apgo-cs__sub { margin-bottom: 0; }
+.apgo-cs__nav { display: flex; gap: 8px; flex-shrink: 0; }
+.apgo-cs__nav[hidden] { display: none; }
+.apgo-cs__arrow {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--cc-divider);
+  background: var(--cc-surface, #22262d);
+  color: var(--cc-fg);
+  cursor: pointer;
+  transition: border-color .2s, color .2s, opacity .2s;
+}
+.apgo-cs__arrow:hover:not(:disabled) { border-color: var(--cc-orange); color: var(--cc-orange); }
+.apgo-cs__arrow:disabled { opacity: .35; cursor: default; }
+.apgo-cs__track {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0 6px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 260px;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.apgo-cs__track::-webkit-scrollbar { display: none; }
+.apgo-cs__card { scroll-snap-align: start; min-width: 0; }
+.apgo-cs__open {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--cc-divider);
+  border-radius: var(--cc-r3);
+  background: var(--cc-bg);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.apgo-cs__open:hover { border-color: var(--cc-orange-dim, #c4541a); }
+.apgo-cs__open:focus-visible { outline: 2px solid var(--cc-orange); outline-offset: 2px; }
+.apgo-cs__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: var(--cc-bg-deep, #0f1115);
+  overflow: hidden;
+}
+.apgo-cs__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.apgo-cs__open:hover .apgo-cs__img { transform: scale(1.03); }
+.apgo-cs__badge,
+.apgo-cs__tag {
+  position: absolute;
+  top: 10px;
+  padding: 3px 9px;
+  border-radius: var(--cc-r5);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+.apgo-cs__badge { left: 10px; background: var(--cc-orange); color: #fff; }
+.apgo-cs__tag {
+  right: 10px;
+  background: rgba(15, 17, 21, .72);
+  color: var(--cc-fg);
+  backdrop-filter: blur(4px);
+}
+.apgo-cs__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 12px 14px 14px;
+}
+.apgo-cs__quote {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--cc-fg);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.apgo-cs__who {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  color: var(--cc-fg-dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.apgo-cs__who strong { color: var(--cc-fg-mid); font-weight: 600; }
+.apgo-cs__more {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--cc-orange);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.apgo-cs__more:hover { text-decoration: underline; }
+@media (max-width: 749px) {
+  .apgo-cs__heading { font-size: 18px; }
+  .apgo-cs__track { grid-auto-columns: 62vw; gap: 10px; }
+}
+
+/* Lightbox */
+.apgo-cs__lightbox {
+  width: min(920px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--cc-divider);
+  border-radius: var(--cc-r3);
+  background: var(--cc-bg);
+  color: var(--cc-fg);
+  overflow: hidden;
+}
+.apgo-cs__lightbox::backdrop { background: rgba(0, 0, 0, .8); }
+.apgo-cs__lb-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  max-height: inherit;
+}
+.apgo-cs__lb-photo { background: #000; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.apgo-cs__lb-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 26px);
+  max-height: calc(100dvh - 26px);
+  object-fit: contain;
+}
+.apgo-cs__lb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 48px 24px 24px;
+  overflow-y: auto;
+}
+.apgo-cs__lb-text p { margin: 0; }
+.apgo-cs__lb-quote { font-size: 16px; line-height: 1.7; color: var(--cc-fg); }
+.apgo-cs__lb-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--cc-fg-mid); }
+.apgo-cs__lb-vehicle {
+  padding: 1px 8px;
+  border: 1px solid var(--cc-divider);
+  border-radius: var(--cc-r5);
+  font-size: 11px;
+  color: var(--cc-fg-dim);
+}
+.apgo-cs__lb-products { font-size: 12px; color: var(--cc-fg-dim); }
+.apgo-cs__lb-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 17, 21, .75);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.apgo-cs__lb-close:hover { background: var(--cc-orange); }
+@media (max-width: 749px) {
+  .apgo-cs__lb-inner { grid-template-columns: 1fr; overflow-y: auto; }
+  .apgo-cs__lb-photo img { max-height: 62dvh; }
+  .apgo-cs__lb-text { padding: 16px 18px 20px; }
+  .apgo-cs__lb-quote { font-size: 15px; }
+}
+
 .apgo-cc-pdp__rte p { margin: 0 0 14px; color: inherit; }
 .apgo-cc-pdp__rte img { max-width: 100%; height: auto; border-radius: var(--cc-r2); }
 .apgo-cc-pdp__placeholder {

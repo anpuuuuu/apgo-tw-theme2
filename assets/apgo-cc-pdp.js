@@ -331,6 +331,70 @@
       });
     }
 
+    // ---------------- 車友實拍 (snippets/apgo-car-show-panel) ----------------
+    // Horizontal scroll-snap strip of owner photos. Arrow buttons page the
+    // strip on desktop (hidden when everything fits); a card click opens the
+    // photo large in a native <dialog> with the owner's full comment.
+    var csPanel = $('[data-apgo-cc-panel="carshow"]', root);
+    if (csPanel) {
+      var csTrack = $('[data-apgo-cs-track]', csPanel);
+      var csNav = $('[data-apgo-cs-nav]', csPanel);
+      var csPrev = $('[data-apgo-cs-prev]', csPanel);
+      var csNext = $('[data-apgo-cs-next]', csPanel);
+      if (csTrack && csNav && csPrev && csNext) {
+        var syncCsArrows = function () {
+          var max = csTrack.scrollWidth - csTrack.clientWidth;
+          csNav.hidden = max <= 4;
+          csPrev.disabled = csTrack.scrollLeft <= 4;
+          csNext.disabled = csTrack.scrollLeft >= max - 4;
+        };
+        var pageCs = function (dir) {
+          csTrack.scrollBy({ left: dir * Math.max(240, csTrack.clientWidth * 0.8), behavior: 'smooth' });
+        };
+        csPrev.addEventListener('click', function () { pageCs(-1); });
+        csNext.addEventListener('click', function () { pageCs(1); });
+        csTrack.addEventListener('scroll', function () { requestAnimationFrame(syncCsArrows); }, { passive: true });
+        window.addEventListener('resize', syncCsArrows);
+        syncCsArrows();
+      }
+
+      var csDialog = $('[data-apgo-cs-dialog]', csPanel);
+      if (csDialog && typeof csDialog.showModal === 'function') {
+        var csImg = $('[data-apgo-cs-lb-img]', csDialog);
+        var csFill = function (sel, text) {
+          var el = $(sel, csDialog);
+          if (!el) return;
+          el.textContent = text || '';
+          el.hidden = !text;
+        };
+        $$('[data-apgo-cs-open]', csPanel).forEach(function (card) {
+          card.addEventListener('click', function () {
+            if (csImg) {
+              csImg.src = card.getAttribute('data-full') || '';
+              csImg.alt = card.getAttribute('data-alt') || '';
+            }
+            var quote = card.getAttribute('data-quote');
+            var products = card.getAttribute('data-products');
+            csFill('[data-apgo-cs-lb-quote]', quote ? '「' + quote + '」' : '');
+            csFill('[data-apgo-cs-lb-who]', card.getAttribute('data-who'));
+            csFill('[data-apgo-cs-lb-vehicle]', card.getAttribute('data-vehicle'));
+            csFill('[data-apgo-cs-lb-products]', products ? '使用：' + products : '');
+            csDialog.showModal();
+          });
+        });
+        $$('[data-apgo-cs-close]', csDialog).forEach(function (btn) {
+          btn.addEventListener('click', function () { csDialog.close(); });
+        });
+        // Click on the dark backdrop (outside the inner box) closes too.
+        csDialog.addEventListener('click', function (e) {
+          if (e.target === csDialog) csDialog.close();
+        });
+        csDialog.addEventListener('close', function () {
+          if (csImg) csImg.removeAttribute('src');
+        });
+      }
+    }
+
     // ---------------- Gallery track (scroll-snap) ----------------
     // The gallery is a horizontal scroll track of all product.media slides.
     // Native scroll-snap handles finger-follow drag + momentum + snap.

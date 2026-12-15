@@ -1,0 +1,84 @@
+{%- comment -%}
+  車友實拍 panel content — approved 全民曬車牆 posts (metaobject apgo_car_show)
+  for one product. Rendered inside the product page tab panel by
+  sections/apgo-cc-product-detail.liquid; behaviour in assets/apgo-cc-pdp.js
+  (arrows + photo lightbox), styles in assets/apgo-carcare.css (.apgo-cs__*).
+
+  Params:
+    handles    - array of apgo_car_show handles to show, in order
+    kicker     - small label above the heading (optional)
+    heading    - panel heading (optional)
+    link       - "see more" URL (defaults to the 全民曬車牆 page)
+    link_label - "see more" text
+{%- endcomment -%}
+{%- assign cs_link = link | default: '/pages/apgo-shine' -%}
+<div class="apgo-cs__head">
+  <div class="apgo-cs__titles">
+    {%- if kicker != blank -%}
+      <div class="apgo-cc-pdp__panel-kicker">{{ kicker | escape }}</div>
+    {%- endif -%}
+    {%- if heading != blank -%}
+      <h2 class="apgo-cc-pdp__panel-heading apgo-cs__heading">{{ heading | escape }}</h2>
+    {%- endif -%}
+    <p class="apgo-cc-pdp__panel-sub apgo-cs__sub">{{ handles.size }} 位車主用過這款，照片由車主上傳到全民曬車牆</p>
+  </div>
+  <div class="apgo-cs__nav" data-apgo-cs-nav hidden>
+    <button type="button" class="apgo-cs__arrow" data-apgo-cs-prev aria-label="上一張">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="apgo-cs__arrow" data-apgo-cs-next aria-label="下一張">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<ul class="apgo-cs__track" data-apgo-cs-track>
+  {%- for h in handles -%}
+    {%- assign post = shop.metaobjects.apgo_car_show[h] -%}
+    {%- assign photo = post.photo.value -%}
+    {%- if photo == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign owner = post.owner.value | default: '車友' -%}
+    {%- capture who_line -%}{{ owner }}{%- if post.model.value != blank -%}｜{{ post.model.value }}{%- endif -%}{%- endcapture -%}
+    <li class="apgo-cs__card">
+      <button type="button" class="apgo-cs__open" data-apgo-cs-open
+        data-full="{{ photo | image_url: width: 1400 }}"
+        data-alt="{{ photo.alt | default: who_line | escape }}"
+        data-who="{{ who_line | escape }}"
+        data-vehicle="{{ post.vehicle.value | escape }}"
+        data-quote="{{ post.quote.value | escape }}"
+        data-products="{{ post.products_text.value | escape }}"
+        aria-label="放大看 {{ who_line | escape }} 的作品">
+        <span class="apgo-cs__photo">
+          {{- photo | image_url: width: 640 | image_tag:
+              loading: 'lazy',
+              widths: '320, 480, 640',
+              sizes: '(min-width: 750px) 260px, 62vw',
+              alt: who_line,
+              class: 'apgo-cs__img' -}}
+          {%- if post.featured.value -%}<span class="apgo-cs__badge">每週精選</span>{%- endif -%}
+          {%- if post.vehicle.value != blank -%}<span class="apgo-cs__tag">{{ post.vehicle.value | escape }}</span>{%- endif -%}
+        </span>
+        <span class="apgo-cs__body">
+          {%- if post.quote.value != blank -%}
+            <span class="apgo-cs__quote">「{{ post.quote.value | escape }}」</span>
+          {%- endif -%}
+          <span class="apgo-cs__who"><strong>{{ owner | escape }}</strong>{%- if post.model.value != blank -%}<span class="apgo-cs__model">{{ post.model.value | escape }}</span>{%- endif -%}</span>
+        </span>
+      </button>
+    </li>
+  {%- endfor -%}
+</ul>
+
+<a class="apgo-cs__more" href="{{ cs_link }}">{{ link_label | default: '看更多車友作品・我也要曬車' | escape }} →</a>
+
+<dialog class="apgo-cs__lightbox" data-apgo-cs-dialog aria-label="車友實拍">
+  <div class="apgo-cs__lb-inner">
+    <button type="button" class="apgo-cs__lb-close" data-apgo-cs-close aria-label="關閉">×</button>
+    <div class="apgo-cs__lb-photo"><img data-apgo-cs-lb-img alt=""></div>
+    <div class="apgo-cs__lb-text">
+      <p class="apgo-cs__lb-quote" data-apgo-cs-lb-quote></p>
+      <p class="apgo-cs__lb-who"><strong data-apgo-cs-lb-who></strong><span class="apgo-cs__lb-vehicle" data-apgo-cs-lb-vehicle></span></p>
+      <p class="apgo-cs__lb-products" data-apgo-cs-lb-products></p>
+    </div>
+  </div>
+</dialog>
