@@ -257,7 +257,8 @@
   {% endif %}
 
   <!-- B. 文章標頭 (Meta Info) -->
-  <div class="apgo-container" style="margin-top: -3rem; position: relative; z-index: 10; margin-bottom: 2.5rem;">
+  {%- comment -%} z-index 1: above the cover image, below the sticky header and its menu drawer (layer 8). {%- endcomment -%}
+  <div class="apgo-container" style="margin-top: -3rem; position: relative; z-index: 1; margin-bottom: 2.5rem;">
     <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
       {% for tag in article.tags %}
         <span style="background: #1F2937; color: #D1D5DB; font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 4px; border: 1px solid #374151;">
