@@ -203,13 +203,13 @@
     "apgo_cc_badge_carousel": {
       "type": "apgo-cc-badge-carousel",
       "blocks": {
-        "banner_cDcnCA": {
+        "banner_J9CBpr": {
           "type": "banner",
-          "name": "香水洗衣精 任選6罐 優惠價$1800",
+          "name": "全民曬車  秀出你的鍍膜神作",
           "settings": {
-            "image": "shopify://shop_images/APGO______1920x1080__0.png",
-            "link": "shopify://collections/香水洗衣精",
-            "alt": "香水洗衣精 任選6罐 優惠價$1800"
+            "image": "shopify://shop_images/APGO_Carousel_1920x1080_0a8f29be-ecc2-49e6-a93b-327ef51732c1.jpg",
+            "link": "shopify://pages/apgo-shine",
+            "alt": "全民曬車  秀出你的鍍膜神作"
           }
         },
         "banner_Dcd7XC": {
@@ -266,13 +266,13 @@
             "alt": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980"
           }
         },
-        "banner_J9CBpr": {
+        "banner_cDcnCA": {
           "type": "banner",
-          "name": "全民曬車  秀出你的鍍膜神作",
+          "name": "香水洗衣精 任選6罐 優惠價$1800",
           "settings": {
-            "image": "shopify://shop_images/APGO_Carousel_1920x1080_0a8f29be-ecc2-49e6-a93b-327ef51732c1.jpg",
-            "link": "shopify://pages/apgo-shine",
-            "alt": "全民曬車  秀出你的鍍膜神作"
+            "image": "shopify://shop_images/APGO______1920x1080__0.png",
+            "link": "shopify://collections/香水洗衣精",
+            "alt": "香水洗衣精 任選6罐 優惠價$1800"
           }
         },
         "banner_fDyECz": {
@@ -356,14 +356,14 @@
         }
       },
       "block_order": [
-        "banner_cDcnCA",
+        "banner_J9CBpr",
         "banner_Dcd7XC",
         "banner_QcxFn3",
         "banner_4hnng6",
         "banner_hyXM7J",
         "banner_T6Ntbw",
         "banner_h97mnK",
-        "banner_J9CBpr",
+        "banner_cDcnCA",
         "banner_fDyECz",
         "banner_T8KwPX",
         "banner_JKfYDp",
