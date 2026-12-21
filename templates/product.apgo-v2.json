@@ -17,17 +17,24 @@
         "show_rating": false,
         "show_buy_now": true,
         "show_thumbs": true,
+        "show_coating_guide": true,
         "kicker": "",
         "rating_score": "4.9",
         "rating_count": "",
         "desc_kicker": "ABOUT THE PRODUCT",
         "desc_heading": "",
+        "show_car_show": true,
+        "car_show_position": "above_tabs",
+        "car_show_limit": 12,
+        "car_show_kicker": "REAL OWNERS",
+        "car_show_heading": "車友實拍",
+        "car_show_link": "",
+        "car_show_link_label": "看更多車友作品・我也要曬車",
         "videos_heading": "商品實測影片",
         "show_shipping": true,
         "shipping_label": "2–3 個工作日",
-        "banner_image": "shopify://shop_images/1280x600_662b700b-4c54-45b2-9d0a-f829ccb11eaa.png",
-        "banner_link": "https://club.apgo.tw/events/wedding",
-        "banner_alt": "消費滿$1000即贈 隨機集字卡 1張(可累贈)"
+        "banner_link": "",
+        "banner_alt": ""
       }
     },
     "related_products": {
