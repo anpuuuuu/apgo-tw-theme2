@@ -533,6 +533,13 @@
             "product": "雙12超殺銅板價✨-69-99-限量搶購"
           }
         },
+        "product_jzaqEn": {
+          "type": "product",
+          "name": "原子琉璃釉買一送一",
+          "settings": {
+            "product": "apgo-atomic-colored-glaze"
+          }
+        },
         "product_QY77jd": {
           "type": "product",
           "settings": {
@@ -580,12 +587,6 @@
             "product": "apgo_coating_cloth"
           }
         },
-        "product_jzaqEn": {
-          "type": "product",
-          "settings": {
-            "product": "apgo-superwash"
-          }
-        },
         "product_BdDF6q": {
           "type": "product",
           "name": "原子鍍膜",
@@ -606,6 +607,7 @@
       "block_order": [
         "product_z9bfRw",
         "product_jGiJgd",
+        "product_jzaqEn",
         "product_QY77jd",
         "bestseller_03",
         "product_PWDKd9",
@@ -613,7 +615,6 @@
         "product_HAnc6c",
         "product_iEzaFp",
         "product_LAkYiA",
-        "product_jzaqEn",
         "product_BdDF6q",
         "product_pyUGAA"
       ],
