@@ -519,11 +519,30 @@
     "apgo_home_bestsellers_v2": {
       "type": "apgo-home-bestsellers-v2",
       "blocks": {
+        "product_z9bfRw": {
+          "type": "product",
+          "name": "$1480 G11測速器",
+          "settings": {
+            "product": "apgo-g11-plus"
+          }
+        },
         "product_jGiJgd": {
           "type": "product",
           "name": "雙12超殺銅板價",
           "settings": {
             "product": "雙12超殺銅板價✨-69-99-限量搶購"
+          }
+        },
+        "product_QY77jd": {
+          "type": "product",
+          "settings": {
+            "product": "百年好合禮組"
+          }
+        },
+        "bestseller_03": {
+          "type": "product",
+          "settings": {
+            "product": "限時優惠-玻璃去油鍍膜組v2"
           }
         },
         "product_PWDKd9": {
@@ -533,12 +552,6 @@
             "product": "雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組"
           }
         },
-        "product_QY77jd": {
-          "type": "product",
-          "settings": {
-            "product": "百年好合禮組"
-          }
-        },
         "product_TKakLt": {
           "type": "product",
           "name": "【買一送二】🤵婚禮限定💗葉式鍍膜 Yes I 鍍",
@@ -546,24 +559,11 @@
             "product": "婚禮限定-葉式鍍膜"
           }
         },
-        "bestseller_03": {
-          "type": "product",
-          "settings": {
-            "product": "限時優惠-玻璃去油鍍膜組v2"
-          }
-        },
         "product_HAnc6c": {
           "type": "product",
           "name": "$1688機車禮組",
           "settings": {
             "product": "11-4120261111moto"
-          }
-        },
-        "product_z9bfRw": {
-          "type": "product",
-          "name": "$1480 G11測速器",
-          "settings": {
-            "product": "apgo-g11-plus"
           }
         },
         "product_iEzaFp": {
@@ -604,13 +604,13 @@
         }
       },
       "block_order": [
-        "product_jGiJgd",
-        "product_PWDKd9",
-        "product_QY77jd",
-        "product_TKakLt",
-        "bestseller_03",
-        "product_HAnc6c",
         "product_z9bfRw",
+        "product_jGiJgd",
+        "product_QY77jd",
+        "bestseller_03",
+        "product_PWDKd9",
+        "product_TKakLt",
+        "product_HAnc6c",
         "product_iEzaFp",
         "product_LAkYiA",
         "product_jzaqEn",
