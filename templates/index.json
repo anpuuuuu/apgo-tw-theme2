@@ -396,10 +396,10 @@
       "blocks": {
         "qn_promo": {
           "type": "item",
-          "name": "顧客好評🔥",
+          "name": "鍍膜神作欣賞🔥",
           "settings": {
-            "label": "顧客好評🔥",
-            "link": "shopify://pages/customer-reviews",
+            "label": "鍍膜神作欣賞🔥",
+            "link": "shopify://pages/apgo-shine",
             "builtin": "promo"
           }
         },
