@@ -242,6 +242,7 @@
         "banner_T6Ntbw": {
           "type": "banner",
           "name": "雙12限定鉅獻🎖️【葉氏鍍膜・終極旗艦禮組】",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/1920x1080___0.png",
             "link": "shopify://products/雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組",
