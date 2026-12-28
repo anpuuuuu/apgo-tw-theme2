@@ -510,11 +510,11 @@
     "apgo_home_bestsellers_v2": {
       "type": "apgo-home-bestsellers-v2",
       "blocks": {
-        "product_iEzaFp": {
+        "product_jzaqEn": {
           "type": "product",
-          "name": "【🎉年終清倉優惠福箱禮組🎖️】狂殺↘17折",
+          "name": "原子琉璃釉買一送一",
           "settings": {
-            "product": "🎉2026年終清倉優惠福箱禮組🎖️-狂殺↘17折"
+            "product": "apgo-atomic-colored-glaze"
           }
         },
         "product_z9bfRw": {
@@ -524,51 +524,25 @@
             "product": "apgo-g11-plus"
           }
         },
+        "product_iEzaFp": {
+          "type": "product",
+          "name": "【🎉年終清倉優惠福箱禮組🎖️】狂殺↘17折",
+          "settings": {
+            "product": "🎉2026年終清倉優惠福箱禮組🎖️-狂殺↘17折"
+          }
+        },
         "product_jGiJgd": {
           "type": "product",
-          "name": "雙12超殺銅板價",
+          "name": "年終清倉銅板價$88",
           "settings": {
             "product": "雙12超殺銅板價✨-69-99-限量搶購"
           }
         },
-        "product_jzaqEn": {
-          "type": "product",
-          "name": "原子琉璃釉買一送一",
-          "settings": {
-            "product": "apgo-atomic-colored-glaze"
-          }
-        },
-        "product_QY77jd": {
-          "type": "product",
-          "settings": {
-            "product": "百年好合禮組"
-          }
-        },
         "bestseller_03": {
           "type": "product",
+          "name": "玻璃去油鍍膜組",
           "settings": {
             "product": "glass-coating-2"
-          }
-        },
-        "product_PWDKd9": {
-          "type": "product",
-          "name": "雙12限定鉅獻 【葉氏鍍膜・終極旗艦禮組】",
-          "settings": {
-            "product": "雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組"
-          }
-        },
-        "product_TKakLt": {
-          "type": "product",
-          "name": "【買一送二】🤵婚禮限定💗葉式鍍膜 Yes I 鍍",
-          "settings": {
-            "product": "婚禮限定-葉式鍍膜"
-          }
-        },
-        "product_HAnc6c": {
-          "type": "product",
-          "name": "$1688機車禮組",
-          "settings": {
-            "product": "11-4120261111moto"
           }
         },
         "product_LAkYiA": {
@@ -580,10 +554,9 @@
         },
         "product_BdDF6q": {
           "type": "product",
-          "name": "原子鍍膜",
-          "disabled": true,
+          "name": "超級洗衣精",
           "settings": {
-            "product": "atomic-coating"
+            "product": "apgo-superwash"
           }
         },
         "product_pyUGAA": {
@@ -596,15 +569,11 @@
         }
       },
       "block_order": [
-        "product_iEzaFp",
-        "product_z9bfRw",
-        "product_jGiJgd",
         "product_jzaqEn",
-        "product_QY77jd",
+        "product_z9bfRw",
+        "product_iEzaFp",
+        "product_jGiJgd",
         "bestseller_03",
-        "product_PWDKd9",
-        "product_TKakLt",
-        "product_HAnc6c",
         "product_LAkYiA",
         "product_BdDF6q",
         "product_pyUGAA"
