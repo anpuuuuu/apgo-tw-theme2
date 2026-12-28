@@ -561,10 +561,9 @@
         },
         "product_pyUGAA": {
           "type": "product",
-          "name": "雙11超殺銅板價",
-          "disabled": true,
+          "name": "香水洗衣精 任選6瓶$1800",
           "settings": {
-            "product": "20261111-335577"
+            "product": "apgo-parfum-laundry-six-scents"
           }
         }
       },
