@@ -510,6 +510,13 @@
     "apgo_home_bestsellers_v2": {
       "type": "apgo-home-bestsellers-v2",
       "blocks": {
+        "product_iEzaFp": {
+          "type": "product",
+          "name": "【🎉年終清倉優惠福箱禮組🎖️】狂殺↘17折",
+          "settings": {
+            "product": "🎉2026年終清倉優惠福箱禮組🎖️-狂殺↘17折"
+          }
+        },
         "product_z9bfRw": {
           "type": "product",
           "name": "$1480 G11測速器",
@@ -564,13 +571,6 @@
             "product": "11-4120261111moto"
           }
         },
-        "product_iEzaFp": {
-          "type": "product",
-          "name": "500ML噴頭",
-          "settings": {
-            "product": "500ml專用噴頭"
-          }
-        },
         "product_LAkYiA": {
           "type": "product",
           "name": "鍍膜布10入組",
@@ -596,6 +596,7 @@
         }
       },
       "block_order": [
+        "product_iEzaFp",
         "product_z9bfRw",
         "product_jGiJgd",
         "product_jzaqEn",
@@ -604,7 +605,6 @@
         "product_PWDKd9",
         "product_TKakLt",
         "product_HAnc6c",
-        "product_iEzaFp",
         "product_LAkYiA",
         "product_BdDF6q",
         "product_pyUGAA"
