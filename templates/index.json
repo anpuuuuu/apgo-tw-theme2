@@ -223,7 +223,7 @@
         },
         "banner_QcxFn3": {
           "type": "banner",
-          "name": "原子琉璃釉鍍膜買1送2",
+          "name": "年終清倉🔥原子琉璃釉鍍膜買1送2",
           "settings": {
             "image": "shopify://shop_images/02_____1999_1920x1080_274ef817-b767-4670-b77d-cf48c4a77f50.png",
             "link": "shopify://products/apgo-atomic-colored-glaze",
@@ -237,6 +237,15 @@
             "image": "shopify://shop_images/APGO___3688___1920x1080_41cc9c8f-208e-46a3-a42d-4433df010a56.png",
             "link": "shopify://products/🎉2026年終清倉優惠福箱禮組🎖️-狂殺↘17折",
             "alt": "【年終清倉優惠🎉福箱禮組🎖️】狂殺↘17折"
+          }
+        },
+        "banner_9yegmq": {
+          "type": "banner",
+          "name": "年終清倉🔥G11 plus 科技執法測速器送原子極光鍍膜*1",
+          "settings": {
+            "image": "shopify://shop_images/03_G11____1888_1080x1080_f85d28d3-e577-4fe9-a8af-9c28da8ea921.png",
+            "link": "shopify://products/apgo-g11-plus",
+            "alt": "年終清倉🔥G11 plus 科技執法測速器送原子極光鍍膜*1"
           }
         },
         "banner_cDcnCA": {
@@ -306,16 +315,6 @@
             "alt": "google&fb五星好評"
           }
         },
-        "banner_AY8CwH": {
-          "type": "banner",
-          "name": "百年好合婚禮限定款",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/APGO___1920x1080___0.png",
-            "link": "shopify://products/百年好合禮組",
-            "alt": "百年好合婚禮限定款"
-          }
-        },
         "banner_jGTL4Q": {
           "type": "banner",
           "name": "洗衣精訂閱制活動",
@@ -342,6 +341,7 @@
         "banner_Dcd7XC",
         "banner_QcxFn3",
         "banner_4hnng6",
+        "banner_9yegmq",
         "banner_cDcnCA",
         "banner_h97mnK",
         "banner_fDyECz",
@@ -349,7 +349,6 @@
         "banner_JKfYDp",
         "banner_Vy3Bhj",
         "banner_CXPEDn",
-        "banner_AY8CwH",
         "banner_jGTL4Q",
         "banner_4JmTtU"
       ],
