@@ -257,14 +257,13 @@
             "alt": "香水洗衣精 任選6罐 優惠價$1800"
           }
         },
-        "banner_h97mnK": {
+        "banner_ceXnRB": {
           "type": "banner",
-          "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980 ",
-          "disabled": true,
+          "name": "年終清倉購物節🏆原子極光鍍膜 買一送二",
           "settings": {
-            "image": "shopify://shop_images/1920x1080_0_ab16c85d-7955-4ee3-b5a8-63ade67f1dec.png",
-            "link": "shopify://products/二代升級版-鈦晶鍍膜",
-            "alt": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980"
+            "image": "shopify://shop_images/01_____1480___1920x1080_9bb98ba9-c1e2-4957-bb62-bf3c9198c522.png",
+            "link": "shopify://products/aurora-coating",
+            "alt": "年終清倉購物節🏆原子極光鍍膜 買一送二"
           }
         },
         "banner_fDyECz": {
@@ -274,6 +273,16 @@
             "image": "shopify://shop_images/1920x1080_APGO.png",
             "link": "",
             "alt": ""
+          }
+        },
+        "banner_h97mnK": {
+          "type": "banner",
+          "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980 ",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/1920x1080_0_ab16c85d-7955-4ee3-b5a8-63ade67f1dec.png",
+            "link": "shopify://products/二代升級版-鈦晶鍍膜",
+            "alt": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980"
           }
         },
         "banner_T8KwPX": {
@@ -344,8 +353,9 @@
         "banner_4hnng6",
         "banner_9yegmq",
         "banner_cDcnCA",
-        "banner_h97mnK",
+        "banner_ceXnRB",
         "banner_fDyECz",
+        "banner_h97mnK",
         "banner_T8KwPX",
         "banner_JKfYDp",
         "banner_Vy3Bhj",
