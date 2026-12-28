@@ -243,7 +243,7 @@
           "type": "banner",
           "name": "年終清倉🔥G11 plus 科技執法測速器送原子極光鍍膜*1",
           "settings": {
-            "image": "shopify://shop_images/03_G11____1888_1080x1080_f85d28d3-e577-4fe9-a8af-9c28da8ea921.png",
+            "image": "shopify://shop_images/03_G11____1888_1920x1080_ab6614be-e6cc-4d41-ab2d-8914769a2ad8.png",
             "link": "shopify://products/apgo-g11-plus",
             "alt": "年終清倉🔥G11 plus 科技執法測速器送原子極光鍍膜*1"
           }
@@ -260,6 +260,7 @@
         "banner_h97mnK": {
           "type": "banner",
           "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980 ",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/1920x1080_0_ab16c85d-7955-4ee3-b5a8-63ade67f1dec.png",
             "link": "shopify://products/二代升級版-鈦晶鍍膜",
