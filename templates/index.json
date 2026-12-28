@@ -517,13 +517,6 @@
             "product": "apgo-atomic-colored-glaze"
           }
         },
-        "product_z9bfRw": {
-          "type": "product",
-          "name": "$1480 G11測速器",
-          "settings": {
-            "product": "apgo-g11-plus"
-          }
-        },
         "product_iEzaFp": {
           "type": "product",
           "name": "【🎉年終清倉優惠福箱禮組🎖️】狂殺↘17折",
@@ -536,6 +529,13 @@
           "name": "年終清倉銅板價$88",
           "settings": {
             "product": "雙12超殺銅板價✨-69-99-限量搶購"
+          }
+        },
+        "product_z9bfRw": {
+          "type": "product",
+          "name": "$1480 G11測速器",
+          "settings": {
+            "product": "apgo-g11-plus"
           }
         },
         "bestseller_03": {
@@ -569,9 +569,9 @@
       },
       "block_order": [
         "product_jzaqEn",
-        "product_z9bfRw",
         "product_iEzaFp",
         "product_jGiJgd",
+        "product_z9bfRw",
         "bestseller_03",
         "product_LAkYiA",
         "product_BdDF6q",
