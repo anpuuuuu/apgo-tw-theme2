@@ -214,48 +214,29 @@
         },
         "banner_Dcd7XC": {
           "type": "banner",
-          "name": "雙12超殺銅板價，指定款清潔藥劑$69、$99",
+          "name": "年終清倉🔥500ml 清潔藥劑均一價 $88｜2L 大容量 $150✨限量搶購",
           "settings": {
             "image": "shopify://shop_images/05_APGO_500mL___88_1920x1080_2a850e0f-5a51-4301-bf8f-8a36ed31f3a8.png",
             "link": "shopify://products/雙12超殺銅板價✨-69-99-限量搶購",
-            "alt": "雙12超殺銅板價，指定款清潔藥劑$69、$99"
+            "alt": "年終清倉🔥500ml 清潔藥劑均一價 $88｜2L 大容量 $150✨限量搶購"
           }
         },
         "banner_QcxFn3": {
           "type": "banner",
-          "name": "【雙12限定】雙12 誓約限定款鍍膜 買一送一  ",
+          "name": "原子琉璃釉鍍膜買1送2",
           "settings": {
             "image": "shopify://shop_images/02_____1999_1920x1080_274ef817-b767-4670-b77d-cf48c4a77f50.png",
             "link": "shopify://products/apgo-atomic-colored-glaze",
-            "alt": "【雙12限定】雙12 誓約限定款鍍膜 買一送一"
+            "alt": "原子琉璃釉鍍膜買1送2"
           }
         },
         "banner_4hnng6": {
           "type": "banner",
-          "name": "［雙12限定］小資輕奢寵車禮組",
+          "name": "【年終清倉優惠🎉福箱禮組🎖️】狂殺↘17折",
           "settings": {
             "image": "shopify://shop_images/APGO___3688___1920x1080_41cc9c8f-208e-46a3-a42d-4433df010a56.png",
             "link": "shopify://products/🎉2026年終清倉優惠福箱禮組🎖️-狂殺↘17折",
-            "alt": "［雙12限定］小資輕奢寵車禮組(汽、機車適用) 優惠價$1580"
-          }
-        },
-        "banner_T6Ntbw": {
-          "type": "banner",
-          "name": "雙12限定鉅獻🎖️【葉氏鍍膜・終極旗艦禮組】",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/1920x1080___0.png",
-            "link": "shopify://products/雙12限定鉅獻🎖️-葉氏鍍膜-終極旗艦禮組",
-            "alt": "雙12限定鉅獻🎖️【葉氏鍍膜・終極旗艦禮組】"
-          }
-        },
-        "banner_h97mnK": {
-          "type": "banner",
-          "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980 ",
-          "settings": {
-            "image": "shopify://shop_images/1920x1080_0_ab16c85d-7955-4ee3-b5a8-63ade67f1dec.png",
-            "link": "shopify://products/二代升級版-鈦晶鍍膜",
-            "alt": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980"
+            "alt": "【年終清倉優惠🎉福箱禮組🎖️】狂殺↘17折"
           }
         },
         "banner_cDcnCA": {
@@ -265,6 +246,15 @@
             "image": "shopify://shop_images/APGO______1920x1080__0.png",
             "link": "shopify://collections/香水洗衣精",
             "alt": "香水洗衣精 任選6罐 優惠價$1800"
+          }
+        },
+        "banner_h97mnK": {
+          "type": "banner",
+          "name": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980 ",
+          "settings": {
+            "image": "shopify://shop_images/1920x1080_0_ab16c85d-7955-4ee3-b5a8-63ade67f1dec.png",
+            "link": "shopify://products/二代升級版-鈦晶鍍膜",
+            "alt": "鈦晶鍍膜二代升級版 買一送一 優惠價$1980"
           }
         },
         "banner_fDyECz": {
@@ -352,9 +342,8 @@
         "banner_Dcd7XC",
         "banner_QcxFn3",
         "banner_4hnng6",
-        "banner_T6Ntbw",
-        "banner_h97mnK",
         "banner_cDcnCA",
+        "banner_h97mnK",
         "banner_fDyECz",
         "banner_T8KwPX",
         "banner_JKfYDp",
